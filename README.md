@@ -57,3 +57,18 @@ decision model への分担）で作られており、本家の体験には届�
 - 既存 OSS の体験の悪さをバイブコーディングのスコープ拡大のせいと
   見ていた前提は崩れた。自作しても本家の体験再現は至難で見通しは良くない、
   という評価の上で、それでも自作する。
+
+## 動く最小版（2026-12-20）
+
+macOS 上で、画面取得 → モデル判断 → クリック／入力のループが回る最小版。
+モデルは OpenAI 互換エンドポイントで、base URL を自由に差し替えられる。
+
+```sh
+export RESKYDIVE_BASE_URL="https://api.openai.com/v1"  # 任意の互換URL
+export RESKYDIVE_API_KEY="..."
+export RESKYDIVE_MODEL="..."
+python3 -m reskydive "Safariを開いてexample.comを表示して"
+```
+
+前提: スクリーンショットとアクセシビリティの許可。
+現状は最新フレームを間隔送信する近似で、本家の常時ストリームではない。
